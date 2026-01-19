@@ -57,7 +57,6 @@ class HNCategorizer:
 
         # Filtrer uniquement ce qui n'a pas encore de catégorie
         to_analyze = [i for i in items if "ai_analysis" not in i]
-        breakpoint()
 
         if not to_analyze:
             print("Rien de nouveau à analyser.")
