@@ -56,7 +56,8 @@ class HNCategorizer:
         """Envoie un lot de posts à l'IA pour classification."""
 
         # Filtrer uniquement ce qui n'a pas encore de catégorie
-        to_analyze = [i for i in items if i and "category" not in i]
+        to_analyze = [i for i in items if "ai_analysis" not in i]
+        breakpoint()
 
         if not to_analyze:
             print("Rien de nouveau à analyser.")
@@ -125,7 +126,7 @@ class HNCategorizer:
         except Exception as e:
             print(f"Erreur OpenAI: {e}")
 
-    def display_founder_feed(self):
+    def display_founder_feed(self, ids: set[int] = None):
         """Affiche le résultat filtré dans la console."""
         print("\n" + "=" * 50)
         print("🚀 FEED SPÉCIAL FOUNDER (Trié par pertinence)")
@@ -135,7 +136,7 @@ class HNCategorizer:
         all_posts = list(self.history.values())
 
         # On filtre pour éviter les bugs si l'IA a raté un champ
-        valid_posts = [p for p in all_posts if "ai_analysis" in p]
+        valid_posts = [p for p in all_posts if "ai_analysis" in p and p["id"] in ids]
 
         # Tri : Score haut en premier
         sorted_posts = sorted(
@@ -185,4 +186,4 @@ if __name__ == "__main__":
         app.analyze_batch(items)
 
         # 4. Afficher le résultat
-        app.display_founder_feed()
+        app.display_founder_feed(ids=set(ids))
